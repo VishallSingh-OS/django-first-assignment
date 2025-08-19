@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Account</title>
+    
+</head>
+<body>
+
+<div class="form-container">
+    <h1>Create Account</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="id_first_name">First Name </label>
+                {{ user_form.first_name }}
+            </div>
+            <div class="form-group">
+                <label for="id_last_name">Last Name</label>
+                {{ user_form.last_name }}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="id_email">Email</label>
+            {{ user_form.email }}
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="id_password">Password</label>
+                {{ user_form.password }}
+            </div>
+            <div class="form-group">
+                <label for="id_confirm_password">Confirm Password </label>
+                {{ user_form.confirm_password }}
+            </div>
+        </div>
+
+        <div class="form-row">
+             <div class="form-group">
+                <label>Gender:</label>
+                {{ profile_form.gender }}
+            </div>
+            <div class="form-group">
+                <label>Hobbies:</label>
+                {{ profile_form.hobbies }}
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="id_source_of_income">Source of Income</label>
+                {{ profile_form.source_of_income }}
+            </div>
+            <div class="form-group">
+                <label for="id_income">Income: <span id="income-value">20K</span></label>
+                {{ profile_form.income }}
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="id_profile_picture">Upload Profile Picture</label>
+                {{ profile_form.profile_picture }}
+            </div>
+            <div class="form-group">
+                <label for="id_age">Age</label>
+                {{ profile_form.age }}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="id_bio">Bio</label>
+            {{ profile_form.bio }}
+        </div>
+
+        <button type="submit">Create</button>
+    </form>
+</div>
+
+</body>
+</html>
